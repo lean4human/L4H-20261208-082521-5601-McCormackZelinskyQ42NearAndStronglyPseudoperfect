@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-082521-5601-McCormackZelinskyQ42NearAndStronglyPseudoperfect",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a positive integer $n$ that is both near-perfect and strongly pseudoperfect?\n\nA positive integer $n$ is near-perfect if some positive proper divisor $k$ can be removed from the set of its positive proper divisors so that the remaining divisors sum to $n$.\n\nA positive integer $n$ is pseudoperfect if a subset $S_0$ of its positive proper divisors sums to $n$. It is strongly pseudoperfect if it is pseudoperfect and there is a subset $S_1$ of its positive divisors such that\n$$\\sum_{d\\in S_1}d=2n,\\qquad d\\in S_1\\iff n/d\\in S_1\\quad\\text{for every positive divisor }d\\text{ of }n.$$\n\nThe near-perfect condition and the strongly pseudoperfect condition may use different omissions. The strongly pseudoperfect definition permits either inclusion or omission of the pair $\\{1,n\\}$ when $n>1$.",
+          "title": "McCormack and Zelinsky’s Question 42 on near-perfect and strongly pseudoperfect numbers",
+          "value": "The problem asks whether a single positive integer admits both a one-divisor omission and a complementary-divisor-closed representation of twice the integer."
+        },
+        "zh": {
+          "statement": "是否存在一个正整数 $n$，同时是近完全数和强伪完全数？\n\n若能从正整数 $n$ 的全部正真因子中删去一个因子 $k$，使剩余因子之和为 $n$，则称 $n$ 为近完全数。\n\n若正整数 $n$ 的正真因子存在一个子集 $S_0$，其元素之和为 $n$，则称 $n$ 为伪完全数。若 $n$ 为伪完全数，且存在一个正因子子集 $S_1$，满足\n$$\\sum_{d\\in S_1}d=2n,\\qquad d\\in S_1\\iff n/d\\in S_1\\quad\\text{对 }n\\text{ 的每个正因子 }d\\text{ 成立},$$\n则称 $n$ 为强伪完全数。\n\n近完全性与强伪完全性可采用不同的删法。当 $n>1$ 时，强伪完全性的定义允许同时保留或同时删去因子对 $\\{1,n\\}$。",
+          "title": "McCormack 与 Zelinsky 第 42 题：是否存在同时为近完全数和强伪完全数的正整数",
+          "value": "本题询问同一个正整数能否既在删去一个真因子后得到等于自身的因子和，又有一个对互补因子封闭的因子集合，其和为自身的两倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tim McCormack",
+          "Joshua Zelinsky"
+        ],
+        "locator": "arXiv:2312.11661v4, §4, p. 18, Question 42. The two divisor-set sums are defined in §2, p. 5. Strong pseudoperfection is defined in §4, p. 15, and the near-perfect and extreme variants on p. 18. The same question is Question 43 in v1–v3.",
+        "path": "README.md",
+        "prior_credit": "Tim McCormack and Joshua Zelinsky posed the intersection question in 2023. They credit Paul Pollack and Vladimir Shevelev with the definition of near-perfect numbers. Audrey Wang and Joshua Zelinsky credit Amiram Eldar with the complementary divisor-set definition and McCormack and Zelinsky with its name. Donovan Johnson’s table for Shevelev’s OEIS A181595 lists 174592 as near-perfect at index 37. That entry establishes the scope of the earlier tabulation. The complementary divisor-set witness for the same integer was verified separately for this import.",
+        "revision": "bc4bc97721ab2acff02bfb2462651863ed5ad557",
+        "sha256": "b7b3b629668da87f6b49a2532d2e584ecc0858fedfcf6ebc6de0551ea4aa51a1"
+      },
+      "state": "preparing",
+      "target_digest": "be38d68c877646483fa8a9f5e02e9db327ea87e522a988318bc42da220d7ed9c"
+    }
+  }
 }
