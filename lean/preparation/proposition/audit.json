@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded. For n = 1 there is no proper divisor to delete. Square and nonsquare values are in scope.",
+      "clause": "intersection-existence",
+      "conclusion": "The proposition is the affirmative answer to the existence question.",
+      "definitions": "The two predicates implement the paper’s proper-divisor deletion and its two divisor sums.",
+      "dependencies": "Lean natural numbers and the two definitions in the frozen Target.lean.",
+      "hypotheses": "Each predicate requires 0 < n. No restriction on parity, squarehood, or number of prime factors occurs.",
+      "nonvacuity": "The nonsquare 174592 satisfies both conjuncts and an independent Lean compilation verifies the complete certificate.",
+      "quantifiers": "One existential over a natural n and both predicates on that same value. Divisor witnesses have separate existential scopes.",
+      "scope_and_credit": "McCormack and Zelinsky, v4 §4 p. 18 Q42 and v1–v3 Q43. The adjacent questions concern endpoints, square-root deletion, or infinitely many squares.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither n nor zero can be the omitted divisor. For square n its positive square root is eligible whenever it is proper.",
+      "clause": "near-perfect-deletion",
+      "conclusion": "The retained proper-divisor sum equals n.",
+      "definitions": "Nat.properDivisors contains the positive divisors strictly less than n. Finset.erase removes the selected member exactly once.",
+      "dependencies": "Mathlib Nat.properDivisors and Finset.erase/sum.",
+      "hypotheses": "Membership of k is explicit. This rules out a vacuous erase.",
+      "nonvacuity": "The paper gives n = 12 and k = 4. For 174592 the omitted positive proper divisor is 43648 and the retained sum is 174592.",
+      "quantifiers": "For fixed positive n, there exists one proper divisor k. The sum ranges over every remaining proper divisor.",
+      "scope_and_credit": "McCormack and Zelinsky v4 §4 p. 18 cite Paul Pollack and Vladimir Shevelev. Johnson’s OEIS A181595 table already includes 174592 as a near-perfect number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive n the empty set cannot have sum n. The set cannot include n.",
+      "clause": "pseudoperfect-sum",
+      "conclusion": "The sum is exactly n. This is the ordinary pseudoperfection conjunct of the source’s strong definition.",
+      "definitions": "A Finset represents a subset of the finite divisor domain and sums each element once.",
+      "dependencies": "Mathlib Nat.properDivisors and Finset.sum.",
+      "hypotheses": "n is positive and S₀ is contained in the proper divisors.",
+      "nonvacuity": "The proper divisors retained by the near-perfect witness supply S₀. The paper also gives the example {1,2,3} for n = 6.",
+      "quantifiers": "For fixed n there exists a finite set S₀ of positive proper divisors.",
+      "scope_and_credit": "McCormack and Zelinsky v4 §2 p. 5 and §4 p. 15. In the Q42 intersection the S₀ conjunct also follows from near-perfectness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The involution exchanges 1 and n. The definition permits both together or neither. A square-root divisor is fixed and counted once if selected.",
+      "clause": "complementary-divisor-sum",
+      "conclusion": "Closure and the sum together give the additional strong pseudoperfection condition.",
+      "definitions": "The exact quotient n/d is the complementary positive divisor. Complementation is involutive on this domain.",
+      "dependencies": "Mathlib Nat.divisors, natural division, and Finset.sum.",
+      "hypotheses": "S₁ is a subset of all positive divisors and 0 < n. Its sum is 2n, independent of the choice of S₀ or k.",
+      "nonvacuity": "For 174592, delete seven complete orbits of total sum 43648 from the divisor sum 392832. The 26 retained divisors sum to 349184 and form a closed set.",
+      "quantifiers": "For fixed n there exists S₁. Membership equivalence is universal over d in the positive divisors of n.",
+      "scope_and_credit": "McCormack and Zelinsky v4 §2 p. 5 and §4 pp. 15 and 18. Wang and Zelinsky credit Amiram Eldar for the complementary divisor-sum definition. The endpoint requirement belongs to the extreme variant.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29dd92067c9fb764a40a6afa790c05ecda76116977549420a57acc99da50912e",
+  "repository": "lean4human/L4H-20261208-082521-5601-McCormackZelinskyQ42NearAndStronglyPseudoperfect",
+  "reviewer_operation": "site-review-mY9BlD1LWS0h3rWcCg61C_3DUUgphRVBjqPI4vp2iBU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The question in v4 is “Is there any number which is both near-perfect and strongly pseudoperfect?” The source introduces positive divisors in §1, the two sums in §2, the strong condition in §4 p. 15, and the one-proper-divisor deletion in §4 p. 18. For positive natural n, Nat.properDivisors and Nat.divisors are precisely the two finite domains. Erasing a member leaves all other proper divisors, and each finite subset gives a Finset with the same sum. For any positive divisor, natural division is exact, so the Lean membership equivalence asserts exactly that the S₁ witness is a union of complementary orbits. These conversions work in both directions. The existential and conjunction put the conditions on the same n and keep the witness choices independent. The root-deletion and infinitude requirements are separate questions. The endpoint pair is optional under the strong definition. The v4 paragraph reporting a published affirmative answer concerns Q41. The frozen bilingual statement preserves the Q42 scope and credit.",
+  "source_digest": "b7b3b629668da87f6b49a2532d2e584ecc0858fedfcf6ebc6de0551ea4aa51a1",
+  "target_id": "proposition"
+}
