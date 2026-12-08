@@ -24,6 +24,30 @@
           "value": "本题询问同一个正整数能否既在删去一个真因子后得到等于自身的因子和，又有一个对互补因子封闭的因子集合，其和为自身的两倍。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded and one has no proper divisor. The square root of a square pairs with itself. Either endpoint choice is permitted for S₁. Near-perfect deletion removes exactly one member.",
+        "correspondence": {
+          "conclusion": "Existence of a positive integer that is both near-perfect and strongly pseudoperfect.",
+          "correspondence": "Translate each subset of divisors to its Finset of natural numbers. Conversely the Lean membership and sum assertions give the exact paper witnesses. Natural division agrees with the original exact quotient on the positive divisors of n.",
+          "definitions": "Section 2 p. 5 gives S₀ and S₁. Section 4 p. 15 requires complement closure for strong pseudoperfection. Page 18 defines near-perfectness by deletion of a single proper divisor.",
+          "hypotheses": "A single positive integer n with an omitted positive proper divisor and the two finite divisor set witnesses. The complementary test ranges over every positive divisor.",
+          "reviewer": "site-review-mY9BlD1LWS0h3rWcCg61C_3DUUgphRVBjqPI4vp2iBU",
+          "scope": "The two witnesses may use distinct omissions. Q39 has an extra endpoint condition and different quantification. Q40 requires a square with its root omitted. Q41 requires infinitely many strongly pseudoperfect squares. The following v4 Q43 concerns natural density.",
+          "source_statement": "McCormack and Zelinsky, arXiv:2312.11661v4, §4 p. 18, Question 42. Versions 1–3 ask the same question as Question 43."
+        },
+        "dependencies": "The frozen target imports Mathlib. The divisor sets and exact sums are standard Nat and Finset operations.",
+        "domains": "Positive natural n. The erased divisor and S₀ use positive proper divisors. S₁ uses all positive divisors.",
+        "evidence": {
+          "audit_sha256": "2e804dcd144f8388eafb63bfe7a4f2931f7f2c51ed13349f57eaa45889b1736d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29dd92067c9fb764a40a6afa790c05ecda76116977549420a57acc99da50912e"
+        },
+        "nonvacuity": "For 174592 the proper-divisor sum is 218240, which becomes 174592 after deleting 43648. A separate complement-closed divisor set sums to 349184.",
+        "preparer": "site-publication-bc4bc97721ab2acff02bfb2462651863ed5ad557",
+        "reviewer": "site-review-mY9BlD1LWS0h3rWcCg61C_3DUUgphRVBjqPI4vp2iBU",
+        "source_sha256": "b7b3b629668da87f6b49a2532d2e584ecc0858fedfcf6ebc6de0551ea4aa51a1",
+        "target_digest": "be38d68c877646483fa8a9f5e02e9db327ea87e522a988318bc42da220d7ed9c"
+      },
       "source": {
         "authors": [
           "Tim McCormack",
@@ -35,7 +59,7 @@
         "revision": "bc4bc97721ab2acff02bfb2462651863ed5ad557",
         "sha256": "b7b3b629668da87f6b49a2532d2e584ecc0858fedfcf6ebc6de0551ea4aa51a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be38d68c877646483fa8a9f5e02e9db327ea87e522a988318bc42da220d7ed9c"
     }
   }
