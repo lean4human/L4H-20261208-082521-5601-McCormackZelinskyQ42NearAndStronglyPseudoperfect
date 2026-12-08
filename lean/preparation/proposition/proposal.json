@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a positive integer $n$ that is both near-perfect and strongly pseudoperfect?",
+      "id": "intersection-existence",
+      "lean_fragment": "∃ n : ℕ, q42NearPerfect n ∧ q42StronglyPseudoperfect n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is near-perfect if some positive proper divisor $k$ can be removed from the set of its positive proper divisors so that the remaining divisors sum to $n$.",
+      "id": "near-perfect-deletion",
+      "lean_fragment": "0 < n ∧ ∃ k ∈ n.properDivisors, ∑ d ∈ n.properDivisors.erase k, d = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is pseudoperfect if a subset $S_0$ of its positive proper divisors sums to $n$.",
+      "id": "pseudoperfect-sum",
+      "lean_fragment": "(∃ S₀ : Finset ℕ, S₀ ⊆ n.properDivisors ∧ ∑ d ∈ S₀, d = n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "it is pseudoperfect and there is a subset $S_1$ of its positive divisors such that\n$$\\sum_{d\\in S_1}d=2n,\\qquad d\\in S_1\\iff n/d\\in S_1\\quad\\text{for every positive divisor }d\\text{ of }n.$$",
+      "id": "complementary-divisor-sum",
+      "lean_fragment": "∃ S₁ : Finset ℕ, S₁ ⊆ n.divisors ∧\n      (∀ d ∈ n.divisors, d ∈ S₁ ↔ n / d ∈ S₁) ∧ ∑ d ∈ S₁, d = 2 * n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc4bc97721ab2acff02bfb2462651863ed5ad557",
+  "reading": {
+    "en": {
+      "contribution": "The target captures the existence of a common positive integer with its proper-divisor witness and a separate complementary divisor set. The formal solution constructs both at 174592.",
+      "credit": "Tim McCormack and Joshua Zelinsky posed the question in 2023. Paul Pollack and Vladimir Shevelev introduced near-perfect numbers. Wang and Zelinsky credit Amiram Eldar for the complementary divisor-sum definition. Donovan Johnson tabulated the near-perfect witness value in OEIS A181595.",
+      "motivation": "A near-perfect number reaches itself by deleting one proper divisor. Strong pseudoperfection uses a divisor set invariant under complementation. Can the same number meet both conditions?",
+      "statement": "Does there exist a positive integer $n$ that is both near-perfect and strongly pseudoperfect?\n\nA positive integer $n$ is near-perfect if some positive proper divisor $k$ can be removed from the set of its positive proper divisors so that the remaining divisors sum to $n$.\n\nA positive integer $n$ is pseudoperfect if a subset $S_0$ of its positive proper divisors sums to $n$. It is strongly pseudoperfect if it is pseudoperfect and there is a subset $S_1$ of its positive divisors such that\n$$\\sum_{d\\in S_1}d=2n,\\qquad d\\in S_1\\iff n/d\\in S_1\\quad\\text{for every positive divisor }d\\text{ of }n.$$\n\nThe near-perfect condition and the strongly pseudoperfect condition may use different omissions. The strongly pseudoperfect definition permits either inclusion or omission of the pair $\\{1,n\\}$ when $n>1$.",
+      "title": "McCormack and Zelinsky’s Question 42 on near-perfect and strongly pseudoperfect numbers"
+    },
+    "zh": {
+      "contribution": "形式目标要求存在同一个正整数，并保留正真因子和与互补因子和的各自见证。Lean 解答给出 174592 的两类见证。",
+      "credit": "Tim McCormack 与 Joshua Zelinsky 于 2023 年提出原问。Paul Pollack 与 Vladimir Shevelev 引入近完全数。Wang 与 Zelinsky 将互补因子和的定义归于 Amiram Eldar。Donovan Johnson 的 OEIS A181595 表收录了近完全数 174592。",
+      "motivation": "近完全数删去一个正真因子后，余下真因子之和等于自身。强伪完全数则要求一个对互补因子封闭的集合。原题询问同一个数能否满足这两项条件。",
+      "statement": "是否存在一个正整数 $n$，同时是近完全数和强伪完全数？\n\n若能从正整数 $n$ 的全部正真因子中删去一个因子 $k$，使剩余因子之和为 $n$，则称 $n$ 为近完全数。\n\n若正整数 $n$ 的正真因子存在一个子集 $S_0$，其元素之和为 $n$，则称 $n$ 为伪完全数。若 $n$ 为伪完全数，且存在一个正因子子集 $S_1$，满足\n$$\\sum_{d\\in S_1}d=2n,\\qquad d\\in S_1\\iff n/d\\in S_1\\quad\\text{对 }n\\text{ 的每个正因子 }d\\text{ 成立},$$\n则称 $n$ 为强伪完全数。\n\n近完全性与强伪完全性可采用不同的删法。当 $n>1$ 时，强伪完全性的定义允许同时保留或同时删去因子对 $\\{1,n\\}$。",
+      "title": "McCormack 与 Zelinsky 第 42 题：是否存在同时为近完全数和强伪完全数的正整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-082521-5601-McCormackZelinskyQ42NearAndStronglyPseudoperfect",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded and one has no proper divisor. The square root of a square pairs with itself. Either endpoint choice is permitted for S₁. Near-perfect deletion removes exactly one member.",
+    "correspondence": {
+      "conclusion": "Existence of a positive integer that is both near-perfect and strongly pseudoperfect.",
+      "correspondence": "Translate each subset of divisors to its Finset of natural numbers. Conversely the Lean membership and sum assertions give the exact paper witnesses. Natural division agrees with the original exact quotient on the positive divisors of n.",
+      "definitions": "Section 2 p. 5 gives S₀ and S₁. Section 4 p. 15 requires complement closure for strong pseudoperfection. Page 18 defines near-perfectness by deletion of a single proper divisor.",
+      "hypotheses": "A single positive integer n with an omitted positive proper divisor and the two finite divisor set witnesses. The complementary test ranges over every positive divisor.",
+      "reviewer": "site-review-mY9BlD1LWS0h3rWcCg61C_3DUUgphRVBjqPI4vp2iBU",
+      "scope": "The two witnesses may use distinct omissions. Q39 has an extra endpoint condition and different quantification. Q40 requires a square with its root omitted. Q41 requires infinitely many strongly pseudoperfect squares. The following v4 Q43 concerns natural density.",
+      "source_statement": "McCormack and Zelinsky, arXiv:2312.11661v4, §4 p. 18, Question 42. Versions 1–3 ask the same question as Question 43."
+    },
+    "dependencies": "The frozen target imports Mathlib. The divisor sets and exact sums are standard Nat and Finset operations.",
+    "domains": "Positive natural n. The erased divisor and S₀ use positive proper divisors. S₁ uses all positive divisors.",
+    "nonvacuity": "For 174592 the proper-divisor sum is 218240, which becomes 174592 after deleting 43648. A separate complement-closed divisor set sums to 349184.",
+    "preparer": "site-publication-bc4bc97721ab2acff02bfb2462651863ed5ad557",
+    "reviewer": "site-review-mY9BlD1LWS0h3rWcCg61C_3DUUgphRVBjqPI4vp2iBU",
+    "source_sha256": "b7b3b629668da87f6b49a2532d2e584ecc0858fedfcf6ebc6de0551ea4aa51a1",
+    "target_digest": "be38d68c877646483fa8a9f5e02e9db327ea87e522a988318bc42da220d7ed9c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tim McCormack",
+      "Joshua Zelinsky"
+    ],
+    "locator": "arXiv:2312.11661v4, §4, p. 18, Question 42. The two divisor-set sums are defined in §2, p. 5. Strong pseudoperfection is defined in §4, p. 15, and the near-perfect and extreme variants on p. 18. The same question is Question 43 in v1–v3.",
+    "path": "README.md",
+    "prior_credit": "Tim McCormack and Joshua Zelinsky posed the intersection question in 2023. They credit Paul Pollack and Vladimir Shevelev with the definition of near-perfect numbers. Audrey Wang and Joshua Zelinsky credit Amiram Eldar with the complementary divisor-set definition and McCormack and Zelinsky with its name. Donovan Johnson’s table for Shevelev’s OEIS A181595 lists 174592 as near-perfect at index 37. That entry establishes the scope of the earlier tabulation. The complementary divisor-set witness for the same integer was verified separately for this import.",
+    "revision": "bc4bc97721ab2acff02bfb2462651863ed5ad557",
+    "sha256": "b7b3b629668da87f6b49a2532d2e584ecc0858fedfcf6ebc6de0551ea4aa51a1"
+  },
+  "source_digest": "b7b3b629668da87f6b49a2532d2e584ecc0858fedfcf6ebc6de0551ea4aa51a1",
+  "sources": {
+    "README.md": {
+      "sha256": "b7b3b629668da87f6b49a2532d2e584ecc0858fedfcf6ebc6de0551ea4aa51a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- All proper divisors except one sum to the number. -/\ndef q42NearPerfect (n : ℕ) : Prop :=\n  0 < n ∧ ∃ k ∈ n.properDivisors, ∑ d ∈ n.properDivisors.erase k, d = n\n\n/-- Strong pseudoperfection with the two divisor sums of McCormack and Zelinsky. -/\ndef q42StronglyPseudoperfect (n : ℕ) : Prop :=\n  0 < n ∧\n    (∃ S₀ : Finset ℕ, S₀ ⊆ n.properDivisors ∧ ∑ d ∈ S₀, d = n) ∧\n    ∃ S₁ : Finset ℕ, S₁ ⊆ n.divisors ∧\n      (∀ d ∈ n.divisors, d ∈ S₁ ↔ n / d ∈ S₁) ∧ ∑ d ∈ S₁, d = 2 * n\n\n/-- McCormack and Zelinsky, arXiv:2312.11661v4, Question 42. -/\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, q42NearPerfect n ∧ q42StronglyPseudoperfect n\n",
+    "state": "preparing",
+    "target_digest": "be38d68c877646483fa8a9f5e02e9db327ea87e522a988318bc42da220d7ed9c"
+  },
+  "target_id": "proposition"
+}
